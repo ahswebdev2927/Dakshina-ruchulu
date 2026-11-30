@@ -14,10 +14,26 @@ export default function LeadForm() {
     model: 'foco',
   });
 
+  const getWhatsAppUrl = () => {
+    const modelLabel =
+      formData.model === 'stockpoint'
+        ? 'District Stock Point Hub (₹20,00,000)'
+        : formData.model === 'general'
+        ? 'Product Inquiry / Retail Partnership'
+        : 'FOCO Retail Franchise (₹6,00,000)';
+
+    const text = `Hello Dakshina Ruchulu,\nI would like to enquire about: ${modelLabel}\nName: ${formData.name}\nMobile: ${formData.phone}\nCity/District: ${formData.city}`;
+    return `https://wa.me/918885993088?text=${encodeURIComponent(text)}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    // In production, syncs with webhook / API route
+    const waUrl = getWhatsAppUrl();
+    const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = waUrl;
+    }
   };
 
   return (
@@ -53,7 +69,7 @@ export default function LeadForm() {
               </p>
               <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
                 <a
-                  href={`https://wa.me/918885993088?text=Hello%2C%20I%20have%20submitted%20my%20enquiry%20for%20Dakshina%20Ruchulu%20Franchise.%20Name%3A%20${encodeURIComponent(formData.name)}%2C%20City%3A%20${encodeURIComponent(formData.city)}`}
+                  href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md"

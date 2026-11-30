@@ -204,6 +204,37 @@ export default function OurPromisePage() {
             </div>
           </div>
 
+          {/* Partner & Investment Surety Section */}
+          <div className="bg-gradient-to-br from-burgundy-950 via-burgundy-900 to-burgundy-950 text-ivory-100 rounded-2xl border-2 border-gold-400/70 p-7 sm:p-10 shadow-luxury space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 bg-gold-400/15 border border-gold-400/50 rounded-full px-3.5 py-1">
+                  <ShieldCheck className="w-4 h-4 text-gold-400" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gold-300">
+                    {language === 'te' ? 'పెట్టుబడి & ల్యాండ్ సెక్యూరిటీ భరోసా' : 'Our Business & Investment Surety'}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  {language === 'te'
+                    ? 'కంపెనీ ద్వారా ల్యాండ్ సెక్యూరిటీ భరోసా'
+                    : 'Backed by Company-Provided Land Security'}
+                </h3>
+                <p className="text-xs sm:text-sm text-ivory-200/90 leading-relaxed">
+                  {language === 'te'
+                    ? 'మా ఫ్రాంచైజ్ భాగస్వాముల పెట్టుబడికి రక్షణగా కంపెనీ చట్టబద్ధమైన అగ్రిమెంట్ మరియు డాక్యుమెంటేషన్ నిబంధనలకు లోబడి ల్యాండ్ సెక్యూరిటీ భరోసాను అందిస్తుంది. షాప్ అద్దె, సిబ్బంది జీతాలు మరియు రోజువారీ నిర్వహణ పూర్తిగా కంపెనీయే చూసుకుంటుంది.'
+                    : 'Beyond food purity, we stand behind our franchise and district stock point partners with company-provided land security—subject to formal bilateral documentation and agreement terms. Store rent, staff salaries, and daily operations are 100% managed by the company with transparent daily sales reports.'}
+                </p>
+              </div>
+              <Link
+                href="/franchise"
+                className="inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-300 text-espresso-950 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md transition-all whitespace-nowrap flex-shrink-0"
+              >
+                <span>{language === 'te' ? 'ఫ్రాంచైజ్ వివరాలు చూడండి' : 'Explore FOCO Surety'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
           {/* Action Box */}
           <div className="bg-gradient-to-r from-burgundy-900 to-burgundy-800 text-ivory-100 p-8 rounded-2xl border border-gold-400/60 shadow-luxury flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
