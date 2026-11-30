@@ -21,6 +21,14 @@ interface ProductShowcaseProps {
   maxItems?: number;
 }
 
+function getOptimizedImageUrl(url: string, width = 800): string {
+  if (!url) return '';
+  if (url.includes('res.cloudinary.com') && url.includes('/image/upload/') && !url.includes('/f_auto')) {
+    return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
+  }
+  return url;
+}
+
 export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
   const { t, language } = useLanguage();
   const [products, setProducts] = useState<ProductItem[]>(productsData);
@@ -38,7 +46,7 @@ export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/products')
+    fetch('/api/products', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && Array.isArray(data?.products)) {
@@ -182,9 +190,10 @@ export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
                 aria-label={`View ${getCategoryLabel(product.category)} image`}
               >
                 <Image
-                  src={product.image}
+                  src={getOptimizedImageUrl(product.image, 700)}
                   alt={getCategoryLabel(product.category)}
                   fill
+                  unoptimized
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
@@ -296,9 +305,10 @@ export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <Image
-              src={activeLightboxItem.image}
+              src={getOptimizedImageUrl(activeLightboxItem.image, 1400)}
               alt={getCategoryLabel(activeLightboxItem.category)}
               fill
+              unoptimized
               className="object-contain bg-black/40"
               sizes="100vw"
             />

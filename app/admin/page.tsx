@@ -418,9 +418,16 @@ export default function AdminDashboardPage() {
                 >
                   <div className="relative aspect-[4/3] w-full bg-ivory-100">
                     <Image
-                      src={item.image}
+                      src={
+                        item.image.includes('res.cloudinary.com') &&
+                        item.image.includes('/image/upload/') &&
+                        !item.image.includes('/f_auto')
+                          ? item.image.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_500/')
+                          : item.image
+                      }
                       alt={item.category}
                       fill
+                      unoptimized
                       className="object-cover"
                       sizes="(max-width: 640px) 50vw, 25vw"
                     />
