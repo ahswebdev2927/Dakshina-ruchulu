@@ -26,8 +26,8 @@ let initPromise: Promise<void> | null = null;
 
 export function getTursoClient(): Client {
   if (!client) {
-    const url = process.env.TURSO_DATABASE_URL;
-    const authToken = process.env.TURSO_AUTH_TOKEN;
+    const url = (process.env.TURSO_DATABASE_URL || '').trim().replace(/^["']|["']$/g, '');
+    const authToken = (process.env.TURSO_AUTH_TOKEN || '').trim().replace(/^["']|["']$/g, '');
     if (!url || !authToken) {
       throw new Error('Missing TURSO_DATABASE_URL or TURSO_AUTH_TOKEN environment variables.');
     }

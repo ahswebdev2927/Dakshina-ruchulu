@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
-import { productsData, ProductItem } from '@/dictionaries/content';
+import type { ProductItem } from '@/dictionaries/content';
 import {
   MessageCircle,
   Phone,
@@ -15,6 +15,7 @@ import {
   ChevronRight,
   Images,
   ArrowRight,
+  Loader2,
 } from 'lucide-react';
 
 interface ProductShowcaseProps {
@@ -31,7 +32,9 @@ function getOptimizedImageUrl(url: string, width = 800): string {
 
 export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
   const { t, language } = useLanguage();
-  const [products, setProducts] = useState<ProductItem[]>(productsData);
+  const [products, setProducts] = useState<ProductItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -46,15 +49,28 @@ export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     fetch('/api/products', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error || 'Failed to load products');
+        }
+        return data;
+      })
       .then((data) => {
         if (active && Array.isArray(data?.products)) {
           setProducts(data.products);
+          setLoadError('');
         }
       })
-      .catch(() => {
-        // Keep initial static fallback if offline
+      .catch((err) => {
+        if (active) {
+          setLoadError(err instanceof Error ? err.message : 'Unable to load products');
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
     return () => {
       active = false;
@@ -170,7 +186,19 @@ export default function ProductShowcase({ maxItems }: ProductShowcaseProps) {
         </div>
 
         {/* Pure Visual Image Gallery Grid */}
-        {visibleProducts.length === 0 ? (
+        {loading ? (
+          <div className="bg-white rounded-2xl border border-gold-200 p-16 text-center text-espresso-600 flex flex-col items-center gap-3">
+            <Loader2 className="w-8 h-8 animate-spin text-burgundy-700" />
+            <span className="text-sm font-medium">
+              {language === 'te' ? 'ఉత్పత్తుల ఫోటోలు లోడ్ అవుతున్నాయి...' : 'Loading product gallery...'}
+            </span>
+          </div>
+        ) : loadError ? (
+          <div className="bg-red-50 rounded-2xl border border-red-200 p-10 text-center text-red-800 space-y-2">
+            <p className="text-sm font-bold">Could not load product gallery</p>
+            <p className="text-xs">{loadError}</p>
+          </div>
+        ) : visibleProducts.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gold-200 p-16 text-center text-espresso-600 flex flex-col items-center gap-2">
             <Images className="w-8 h-8 text-gold-600" />
             <span className="text-sm font-medium">
